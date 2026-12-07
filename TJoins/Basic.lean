@@ -12,4 +12,4 @@ structure TJoinPath (T : Set V) where
 
 
 def TJoinOddDegree (T : Set V) (J : Set E): Prop := sorry
- -- ∀ v ∈ V, (G.degree v J) % 2 = 1 ↔ v ∈ T
+   -- ∀ v ∈ V, (G.degree v J) % 2 = 1 ↔ v ∈ T

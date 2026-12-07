@@ -1,0 +1,34 @@
+\chapter{Finite}
+
+For this section let $G=(V,E)$ be a \textbf{finite} undirected graph and let $T\subseteq V$. 
+
+WE USE ODD T-Join DEF 
+
+\begin{remark}
+    \label{lem:def_equivalence}
+    The union of the edge sets of a path $T$-join is an odd-degree
+    $T$-join. Each path contributes two incident edges at each internal
+    vertex and one at each endpoint. Edge-disjointness lets us add these
+    contributions.
+
+    Conversely, suppose $G$ is finite and $F$ is an odd-degree $T$-join.
+    While the remaining edge set has a vertex of odd degree, its component
+    contains a second odd-degree vertex by the handshaking lemma. Choose a
+    path between these vertices and remove its edges. This changes the parity
+    only at the endpoints, making their degrees even. Repeating this step
+    pairs every vertex of $T$ exactly once. The remaining graph has only
+    even degrees, so its edges decompose into cycles. Thus $F$ is the
+    disjoint union of the edges of a path $T$-join and a family of cycles.
+\end{remark}
+
+
+
+\begin{lemma}[Existence $T$-Join]
+    For a connected graph, there exist a $T$-Join, iff $|T|$ is even.  
+\end{lemma}
+\begin{proof}
+    "=>" every path has two pairwise disjoint endpoints wich are a partition of $T$
+    "<=" $|T| = 2*n$ Induction over n 
+    $n = 0$ klar 
+    $|T| = 2*n$ romve two points u\&v, get a T'-join and a path u-v-path Symtric difernce T-join 
+\end{proof}

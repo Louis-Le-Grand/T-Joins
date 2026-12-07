@@ -1,0 +1,67 @@
+\chapter{Basic}
+%\subsection{The Chinese postman problem}
+
+\section{Definition}
+
+Let $G=(V,E)$ be a undirected graph and let $T\subseteq V$.
+
+\begin{definition}[Path $T$-join]
+    \label{def:T-JoinPath}
+    \lean{T-JoinPath}
+    %\leanok 
+    A \emph{path $T$-join} is a family $\mathcal{P}$ of pairwise
+    edge-disjoint paths in $G$ whose endpoint pairs form a partition
+    of $T$. 
+\end{definition}
+
+% \begin{remark}
+%     Each vertex of $T$ is an endpoint of exactly one path in $\mathcal{P}$.
+%     The paths may share vertices, and a vertex of $T$ may also occur as an
+%     internal vertex of another path.
+% \end{remark}
+
+For the second definition $G$ needs to be locally finite and for $F\subseteq E$, 
+we write $d_F(v)$ for the degree of $v$ in $(V,F)$.
+\begin{definition}[Odd-degree $T$-join]
+    \label{def:TJoinOddDegree}
+    \lean{TJoinOddDegree}
+    %\leanok 
+    An \emph{odd-degree $T$-join} is an edge set $F\subseteq E$ such that $_F(v)$ is odd
+    if and only if $v\in T$, i.e.
+    \[
+        \{v\in V : d_F(v)\text{ is odd}\}=T.
+    \]
+\end{definition}
+
+\begin{remark}
+    For infinite Graphs these definition aren't equivalent. For finite graphs there 
+    is an equivalence up to circles. See \ref{lem:def_equivalence}
+\end{remark}
+
+\begin{example}[A ray]
+    Let $G$ be the one-way infinite path $v_0v_1v_2\cdots$ and set
+    $T=\{v_0\}$. The edge set $F=E(G)$ is an odd-degree $T$-join:
+    $d_F(v_0)=1$ and $d_F(v_i)=2$ for every $i\geq 1$.
+    A path $T$-join does not exist because a singleton cannot be partitioned
+    into pairs.
+
+    \begin{center}
+        \begin{tikzpicture}[x=1.2cm]
+            \draw (0,0) -- (3,0);
+            \draw[densely dotted,thick] (3,0) -- (4,0);
+            \foreach \i in {1,2,3} {
+                \fill (\i,0) circle (1.6pt) node[below=3pt] {$v_{\i}$};
+            }
+            \filldraw[draw=blue!70!black,fill=blue!70!black]
+                (0,0) circle (2.7pt) node[below=3pt] {$v_0\in T$};
+        \end{tikzpicture}
+    \end{center}
+\end{example}
+
+
+%TODO  Conjecture Path Subset Odd T-Join (for locally finite graphs).
+
+
+\section{Path definition}
+In the infinite graph we will use the path definition and follows closely \cite{Joó2017}
+

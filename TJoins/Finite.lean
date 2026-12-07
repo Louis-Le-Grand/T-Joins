@@ -31,3 +31,5 @@ structure TJoinOddDegreeFinite where
   hJ : Prop :=  J ⊆ G.edgeFinset
   hT : Prop := T ⊆ V
   Join : Prop := ∀ v : V, (δ_J G J v).card % 2  = 1 ↔ ↑v ∈ T
+
+end TJoins

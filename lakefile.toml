@@ -2,6 +2,7 @@ name = "T-Joins"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["TJoins"]
+builtinLint = true
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`

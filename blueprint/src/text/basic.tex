@@ -61,6 +61,22 @@ we write $d_F(v)$ for the degree of $v$ in $(V,F)$.
 
 %TODO  Conjecture Path Subset Odd T-Join (for locally finite graphs).
 
+\begin{remark}
+    \label{lem:def_equivalence}
+    The union of the edge sets of a path $T$-join is an odd-degree
+    $T$-join. Each path contributes two incident edges at each internal
+    vertex and one at each endpoint. Edge-disjointness lets us add these
+    contributions.
+
+    Conversely, suppose $G$ is finite and $F$ is an odd-degree $T$-join.
+    While the remaining edge set has a vertex of odd degree, its component
+    contains a second odd-degree vertex by the handshaking lemma. Choose a
+    path between these vertices and remove its edges. This changes the parity
+    only at the endpoints, making their degrees even. Repeating this step
+    pairs every vertex of $T$ exactly once. The remaining graph has only
+    even degrees, so its edges decompose into cycles. Thus $F$ is the
+    disjoint union of the edges of a path $T$-join and a family of cycles.
+\end{remark}
 
 \section{Path definition}
 In the infinite graph we will use the path definition and follows closely \cite{Joó2017}

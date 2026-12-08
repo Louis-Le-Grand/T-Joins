@@ -4,8 +4,8 @@ For this section let $G=(V,E)$ be a \textbf{finite} undirected simple graph and 
 
 \begin{lemma}[Existence $T$-Join]
     \label{lem:TJoinExistence}
-    % \lean{}
-    % \leanok
+    \lean{TJoins.Existence}
+    \leanok
     \uses{def:TJoinOddDegree}
     For a connected graph, there exist a $T$-Join, iff $\vert T \vert$ is even.  
 \end{lemma}
@@ -15,14 +15,14 @@ For this section let $G=(V,E)$ be a \textbf{finite} undirected simple graph and 
     "=>" every path has two pairwise disjoint endpoints wich are a partition of $T$
     "<=" $\vert T \vert = 2*n$ Induction over n 
     $n = 0$ klar 
-    $\vert T \vert = 2*n$ romve two points u\&v, get a T'-join and a path u-v-path Symtric difernce T-join 
+    $\vert T \vert = 2*n$ remove two points u\&v, get a T'-join and a path u-v-path Symmetric difference T-join 
 \end{proof}
 
 %//TODO improve proof (Maybe [Prop 12.7 in \cite{KorteVygen2018}])
 \begin{proposition}
     \label{lem:TJoinExistenceComponent}
-    % \lean{}
-    % \leanok
+    \lean{TJoins.ExistenceComponent}
+    \leanok
     \uses{def:TJoinOddDegree}
     Let $G$ be a graph and $T \subseteq V (G)$. There exists a $T$-join in $G$ if and only if $\vert V (C) \cap T \vert$ is even
 for each connected component $C$ of $G$.
@@ -35,14 +35,24 @@ for each connected component $C$ of $G$.
 
 \begin{proposition}[Prop 12.6 in \cite{KorteVygen2018}]
     \label{lem:TJoinSymmetricDifference}
-    % \lean{}
-    % \leanok
+    \lean{TJoins.SymmDiff}
+    \leanok
     \uses{def:TJoinOddDegree}
     Let $G$ be a graph, $T, T^\prime \subseteq V (G)$. If $J$ is a $T$-join and $J^\prime$ is a $T^\prime$-join then $J \Delta J^\prime$ is a
     $(T \Delta T^\prime)$-join.
 \end{proposition}
 
+%//TODO refactor (prop 58 Hougardy)
+\begin{proposition}
+    \label{lem:XCut}
+    \lean{TJoins.XCut}
+    \leanok
+    \uses{def:TJoinOddDegree}
+    Let $J$ be a $T$-join in a graph $G = (V, E)$. Then we have:
+    $$\vert X \cap T \vert \equiv \vert\delta(X) \cap J \vert \quad (\text{mod} 2) \quad\forall X \subseteq V (G).$$
+\end{proposition}
 
+%//TODO just implicit in lean, therefore we don't have a definition
 \begin{definition}
     \label{def:WeightedTJoin}
     % \lean{}
@@ -59,7 +69,6 @@ for each connected component $C$ of $G$.
     A $T$-join $J$ in a graph $G$ with weight function $c : E (G) \to  \R$ has minimum weight if and only if $c(J \cap E (C)) ≤ c(E (C) \ J)$ for each circuit $C$ in $G$.
 \end{proposition}
 
-
 \begin{lemma}[Lemma 12.9 in \cite{KorteVygen2018}]
     \label{lem:MinTJoinComposition}
     % \lean{}
@@ -68,7 +77,6 @@ for each connected component $C$ of $G$.
     Let $G$ be a graph, $c : E(G) \mapsto \R_{\ge 0}$ and $T\subseteq V(G)$. Every
     minimum weight $T$-join in $G$is the disjoint union of the edge sets of $\frac{1}{2}\vert T \vert$ paths whose ends
     are distinct and in $T$, and possibly some zero-weight circuits.
-
 \end{lemma}
 
 \begin{theorem}[Theorem 12.11 in \cite{KorteVygen2018}]
@@ -80,17 +88,6 @@ for each connected component $C$ of $G$.
     incident with an odd number of edges in $E^-$, and $d : E (G) \to  \R_{\ge 0}$ defined by $d(e) := \vert c(e)\vert$.
     Then $J \Delta E^-$ is a minimum $c$-weight $T$-join if and only if $J$ is a minimum $d$-weight $(T \Delta V^-)$-join.
 \end{theorem}
-
-%//TODO refactor (prop 58 Hougardy)
-\begin{proposition}
-    \label{lem:}
-    % \lean{}
-    % \leanok
-    \uses{def:WeightedTJoin}
-    Let $J$ be a $T$-join in a graph $G = (V, E)$. Then we have:
-    $$\vert X \cap T \vert \equiv \vert\delta(X) \cap J \vert \quad (\text{mod} 2) \quad\forall X \subseteq V (G).$$
-\end{proposition}
-
 
 % Section T-Join Polytope 
 % def 

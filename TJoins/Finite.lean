@@ -7,6 +7,11 @@ module
 
 prelude
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Combinatorics.Graph.Connected.EdgeCut
+public import Mathlib.Combinatorics.Graph.Simple
 import TJoins.Basic
 
 /-!
@@ -28,7 +33,7 @@ namespace TJoins
 
 variable {X : Type*} [DecidableEq X]
   {V : Finset X} (G : SimpleGraph V) [Fintype ↑G.edgeSet] [Fintype V]
-  (T : Finset X) (J : Finset (Sym2 ↥V))
+  (T : Finset X) (J : Finset (Sym2 ↥V)) (h: T ⊆ V)
 
 /-- The finset of edges in `J` incident to the vertex `v`. -/
 noncomputable abbrev δ_J (v : V) :=
@@ -39,10 +44,32 @@ noncomputable abbrev δ_J (v : V) :=
 with respect to `J` if and only if it belongs to `T`. -/
 structure TJoinOddDegreeFinite where
   /-- `J` is a subset of `E(G)` -/
-  hJ : Prop :=  J ⊆ G.edgeFinset
+  JEdgeSet : Prop :=  J ⊆ G.edgeFinset
   /-- `T` is a subset of `V(G)` -/
-  hT : Prop := T ⊆ V
+  TVertexSet : Prop := T ⊆ V
   /-- `δ_J G J v` odd if `v ∈ T` -/
   Join : Prop := ∀ v : V, (δ_J G J v).card % 2  = 1 ↔ ↑v ∈ T
+
+def IsTJoin (T : Finset X) (J : Finset (Sym2 ↥V)) : Prop := sorry
+ --↑J ⊆ G.edgeFinset ∧
+
+lemma Existence (h: G.Connected) :
+  (∃ J : Finset (Sym2 ↥V), IsTJoin T J ) ↔ T.card % 2 = 0 := sorry
+
+open scoped Classical in
+lemma ExistenceComponent :
+  (∃ J : Finset (Sym2 ↥V), IsTJoin T J ) ↔ ∀ C : G.ConnectedComponent,
+  (T.filter fun x => ∃ v ∈ C.supp, (v : X) = x).card % 2 = 0 := sorry
+
+lemma SymmDiff (T' : Finset X) (h': T' ⊆ V) (J J' : Finset (Sym2 ↥V))
+  (hJ : IsTJoin T J) (hJ' : IsTJoin T' J') : IsTJoin (symmDiff T T') (symmDiff J J') := sorry
+
+open scoped Classical in
+lemma XCut (h : IsTJoin T J) (A : Finset X) (hA : A ⊆ V): (A ∩ T).card % 2 =
+  (J.filter fun e => e ∈ (Graph.ofSimpleGraph G).edgeCut {v : ↥V | v.val ∈ A}).card % 2 := sorry
+
+variable (w : G.EdgeLabeling ℝ)
+
+
 
 end TJoins

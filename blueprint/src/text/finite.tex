@@ -54,23 +54,23 @@ for each connected component $C$ of $G$.
 
 \begin{definition}
     \label{def:MinWeightTJoin}
-    \lean{MinWeightTJoin}
+    \lean{TJoins.MinWeightTJoin}
     \leanok
     \uses{def:TJoinOddDegree}
     A \textbf{weighted $T$-join} in a graph $G$ with a weight function $c : E (G) \to  \R$ is a $T$-join $J$ such that the total weight of its edges is minimized.
 \end{definition}
 
 \begin{proposition}[Prop 12.8 in \cite{KorteVygen2018}]
-    \label{lem:TJoinCiurcuitWeight}
-    \lean{TJoinCiurcuitWeight}
+    \label{lem:MinCircuitWeight}
+    \lean{TJoins.MinCircuitWeight}
     \leanok
     \uses{def:MinWeightTJoin}
     A $T$-join $J$ in a graph $G$ with weight function $c : E (G) \to  \R$ has minimum weight if and only if $c(J \cap E (C)) ≤ c(E (C) \setminus J)$ for each circuit $C$ in $G$.
 \end{proposition}
 
 \begin{lemma}[Lemma 12.9 in \cite{KorteVygen2018}]
-    \label{lem:MinTJoinComposition}
-    \lean{MinTJoinComposition}
+    \label{lem:MinComposition}
+    \lean{TJoins.MinComposition}
     % \leanok
     \uses{def:MinWeightTJoin}
     Let $G$ be a graph, $c : E(G) \mapsto \R_{\ge 0}$ and $T\subseteq V(G)$. Every
@@ -79,8 +79,8 @@ for each connected component $C$ of $G$.
 \end{lemma}
 
 \begin{theorem}[Theorem 12.11 in \cite{KorteVygen2018}]
-    \label{thm:MinTJoinReduction}
-    \lean{MinTJoinReduction}
+    \label{thm:MinReduction}
+    \lean{TJoins.MinReduction}
     % \leanok
     \uses{def:MinWeightTJoin}
     Let $G$ be a graph with weights $c : E (G) \to \R$ and $T \subseteq V (G)$. Let $E^-$ be the set of edges with negative weight, $V^-$ the set of vertices that are

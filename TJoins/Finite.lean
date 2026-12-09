@@ -74,12 +74,19 @@ i.e. Σ e ∈ J, w e ≤ Σ e ∈ J', w e  ∀ J' T-Join
 
 The weight Function `w`is defined on the Set of all possible Edges.
 -/
-structure MinWieghtTJoin where
-  /-- Is a `T`-Join -/
-  TJoin : TJoinOddDegreeFinite G T J
+structure MinWeightTJoin : Prop extends TJoinOddDegreeFinite G T J where
   /-- Weight is minimal -/
-  MinWieght : ∀ J' : Finset (Sym2 ↥V), TJoinOddDegreeFinite G T J' → ∑ e ∈ J', w e ≥ ∑ e ∈ J, w e
+  MinWeight : ∀ J' : Finset (Sym2 ↥V), TJoinOddDegreeFinite G T J' → ∑ e ∈ J', w e ≥ ∑ e ∈ J, w e
 
+/-- A set of all Circuits of a graph `G` -/
+def SetOfCircuit (G : SimpleGraph V) : (Finset  (Finset (Sym2 ↥V))) := sorry
+  --SimpleGraph.Walk.IsCycle
 
+lemma TJoinCircuitWeight : MinWeightTJoin G T J w ↔
+  ∀ C ∈ SetOfCircuit G, ∑ e ∈ J ∩ C, w e ≤ ∑ e ∈ J \ C, w e := by sorry
+
+lemma MinTJoinComposition : True := sorry
+
+lemma MinTJoinReduction : True := sorry
 
 end TJoins

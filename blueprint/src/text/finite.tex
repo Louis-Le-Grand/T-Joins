@@ -52,28 +52,27 @@ for each connected component $C$ of $G$.
     $$\vert X \cap T \vert \equiv \vert\delta(X) \cap J \vert \quad (\text{mod} 2) \quad\forall X \subseteq V (G).$$
 \end{proposition}
 
-%//TODO just implicit in lean, therefore we don't have a definition
 \begin{definition}
-    \label{def:WeightedTJoin}
-    % \lean{}
-    % \leanok
+    \label{def:MinWeightTJoin}
+    \lean{MinWeightTJoin}
+    \leanok
     \uses{def:TJoinOddDegree}
     A \textbf{weighted $T$-join} in a graph $G$ with a weight function $c : E (G) \to  \R$ is a $T$-join $J$ such that the total weight of its edges is minimized.
 \end{definition}
 
 \begin{proposition}[Prop 12.8 in \cite{KorteVygen2018}]
     \label{lem:TJoinCiurcuitWeight}
-    % \lean{}
-    % \leanok
-    \uses{def:WeightedTJoin}
-    A $T$-join $J$ in a graph $G$ with weight function $c : E (G) \to  \R$ has minimum weight if and only if $c(J \cap E (C)) ≤ c(E (C) \ J)$ for each circuit $C$ in $G$.
+    \lean{TJoinCiurcuitWeight}
+    \leanok
+    \uses{def:MinWeightTJoin}
+    A $T$-join $J$ in a graph $G$ with weight function $c : E (G) \to  \R$ has minimum weight if and only if $c(J \cap E (C)) ≤ c(E (C) \setminus J)$ for each circuit $C$ in $G$.
 \end{proposition}
 
 \begin{lemma}[Lemma 12.9 in \cite{KorteVygen2018}]
     \label{lem:MinTJoinComposition}
-    % \lean{}
+    \lean{MinTJoinComposition}
     % \leanok
-    \uses{def:WeightedTJoin}
+    \uses{def:MinWeightTJoin}
     Let $G$ be a graph, $c : E(G) \mapsto \R_{\ge 0}$ and $T\subseteq V(G)$. Every
     minimum weight $T$-join in $G$is the disjoint union of the edge sets of $\frac{1}{2}\vert T \vert$ paths whose ends
     are distinct and in $T$, and possibly some zero-weight circuits.
@@ -81,9 +80,9 @@ for each connected component $C$ of $G$.
 
 \begin{theorem}[Theorem 12.11 in \cite{KorteVygen2018}]
     \label{thm:MinTJoinReduction}
-    % \lean{}
+    \lean{MinTJoinReduction}
     % \leanok
-    \uses{def:WeightedTJoin}
+    \uses{def:MinWeightTJoin}
     Let $G$ be a graph with weights $c : E (G) \to \R$ and $T \subseteq V (G)$. Let $E^-$ be the set of edges with negative weight, $V^-$ the set of vertices that are
     incident with an odd number of edges in $E^-$, and $d : E (G) \to  \R_{\ge 0}$ defined by $d(e) := \vert c(e)\vert$.
     Then $J \Delta E^-$ is a minimum $c$-weight $T$-join if and only if $J$ is a minimum $d$-weight $(T \Delta V^-)$-join.

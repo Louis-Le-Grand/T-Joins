@@ -79,7 +79,7 @@ structure MinWeightTJoin : Prop extends TJoinOddDegreeFinite G T J where
   MinWeight : ∀ J' : Finset (Sym2 ↥V), TJoinOddDegreeFinite G T J' → ∑ e ∈ J', w e ≥ ∑ e ∈ J, w e
 
 /-- A set of all Circuits of a graph `G` -/
-def SetOfCircuit (G : SimpleGraph V) : (Finset  (Finset (Sym2 ↥V))) := sorry
+def SetOfCircuit (G : SimpleGraph V) : (Finset (Finset (Sym2 ↥V))) := sorry
   --SimpleGraph.Walk.IsCycle
 
 lemma MinCircuitWeight : MinWeightTJoin G T J w ↔
@@ -87,6 +87,6 @@ lemma MinCircuitWeight : MinWeightTJoin G T J w ↔
 
 lemma MinComposition : True := sorry
 
-lemma MinReduction : True := sorry
+theorem MinReduction : True := sorry
 
 end TJoins
